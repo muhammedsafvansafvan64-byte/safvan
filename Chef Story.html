@@ -1,0 +1,1715 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Chef Story — Café · Loaded Fries, made fresh</title>
+<meta name="description" content="Chef Story is a small café with slow-cooked food and real stories. Home of the Loaded Fries.">
+<meta name="theme-color" content="#1a120b">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,900;1,9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+/* =========================================================
+   1. DESIGN TOKENS & BASE
+   ========================================================= */
+:root {
+  --bg: #1a120b;
+  --bg-2: #20150c;
+  --panel: #2a1b11;
+  --gold: #f5b642;
+  --tomato: #e4572e;
+  --cream: #fff4e0;
+  --muted: #c9b79c;
+  --line: rgba(245, 182, 66, .16);
+  --font-display: "Fraunces", Georgia, "Times New Roman", serif;
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--cream);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, p, ol, ul, dl, dd, figure { margin: 0; }
+canvas { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+::selection { background: var(--gold); color: var(--bg); }
+:focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; border-radius: 8px; }
+
+/* =========================================================
+   2. SHARED PIECES (buttons, section headings)
+   ========================================================= */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: .65rem;
+  padding: 1.05rem 1.35rem 1.05rem 1.7rem;
+  border: 0;
+  border-radius: 999px;
+  background: linear-gradient(135deg, var(--tomato), #f08a3c);
+  color: #fff8ec;
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: clamp(.94rem, 1.1vw, 1.04rem);
+  line-height: 1.2;
+  cursor: pointer;
+  box-shadow: 0 14px 34px -12px rgba(228, 87, 46, .75), inset 0 1px 0 rgba(255, 255, 255, .25);
+  transition: transform .25s ease, box-shadow .25s ease, filter .25s ease;
+}
+.btn:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.06);
+  box-shadow: 0 20px 40px -12px rgba(228, 87, 46, .85), inset 0 1px 0 rgba(255, 255, 255, .3);
+}
+.btn:active { transform: translateY(0); }
+.btn-arrow {
+  display: inline-grid;
+  place-items: center;
+  width: 1.9rem;
+  height: 1.9rem;
+  border-radius: 50%;
+  background: rgba(255, 244, 224, .2);
+  font-size: .95rem;
+  line-height: 1;
+}
+
+.section {
+  position: relative;
+  padding: clamp(4.5rem, 11vh, 8.5rem) clamp(1.25rem, 4vw, 3rem);
+}
+.section-head {
+  max-width: 48rem;
+  margin: 0 auto clamp(2.2rem, 5vh, 3.6rem);
+  text-align: center;
+}
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: .85rem;
+  font-size: .72rem;
+  font-weight: 600;
+  letter-spacing: .28em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+.eyebrow::before,
+.eyebrow::after {
+  content: "";
+  width: 1.8rem;
+  height: 1px;
+  background: currentColor;
+  opacity: .55;
+}
+.section-title {
+  margin-top: .9rem;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(2.1rem, 5.4vw, 3.8rem);
+  line-height: 1.05;
+  letter-spacing: -.02em;
+  text-wrap: balance;
+}
+.section-title em { color: var(--gold); font-weight: 600; }
+.section-sub {
+  margin-top: .9rem;
+  color: var(--muted);
+  font-size: clamp(.98rem, 1.4vw, 1.08rem);
+  text-wrap: pretty;
+}
+
+/* =========================================================
+   3. HERO
+   ========================================================= */
+.hero {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: clamp(5.5rem, 12vh, 8rem) clamp(1.25rem, 4vw, 3rem) clamp(3.5rem, 8vh, 5rem);
+  overflow: hidden;
+  background:
+    radial-gradient(90rem 60rem at 50% -10%, rgba(245, 182, 66, .17), transparent 60%),
+    radial-gradient(60rem 45rem at 88% 105%, rgba(228, 87, 46, .24), transparent 62%),
+    linear-gradient(180deg, #1a120b 0%, #1f140c 55%, #1a120b 100%);
+}
+.hero-glow {
+  position: absolute;
+  z-index: -1;
+  width: min(46vw, 34rem);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  filter: blur(70px);
+  pointer-events: none;
+}
+.hero-glow--a { top: -8%; left: -6%; background: var(--gold); opacity: .42; }
+.hero-glow--b { right: -8%; bottom: -14%; background: var(--tomato); opacity: .5; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-glow--a { animation: drift 11s ease-in-out infinite alternate; }
+  .hero-glow--b { animation: drift 13s ease-in-out infinite alternate-reverse; }
+}
+@keyframes drift {
+  from { transform: translate3d(0, 0, 0) scale(1); }
+  to   { transform: translate3d(3rem, 2rem, 0) scale(1.12); }
+}
+
+.topbar {
+  position: absolute;
+  inset: 0 0 auto 0;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: clamp(1rem, 2.6vw, 1.6rem) clamp(1.25rem, 4vw, 3rem);
+}
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: .6rem;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.12rem;
+  letter-spacing: .005em;
+}
+.brand-mark {
+  display: grid;
+  place-items: center;
+  width: 2.1rem;
+  height: 2.1rem;
+  border-radius: 50%;
+  background: var(--gold);
+  color: #1a120b;
+  font-size: .76rem;
+  font-weight: 900;
+  letter-spacing: .02em;
+  box-shadow: 0 6px 18px -6px rgba(245, 182, 66, .8);
+}
+.topnav {
+  display: flex;
+  gap: clamp(.8rem, 2.4vw, 2rem);
+  font-size: .78rem;
+  font-weight: 600;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.topnav a {
+  padding: .35rem 0;
+  border-bottom: 1px solid transparent;
+  transition: color .2s ease, border-color .2s ease;
+}
+.topnav a:hover { color: var(--gold); border-color: var(--gold); }
+
+.hero-inner {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: 72rem;
+  text-align: center;
+}
+.hero-eyebrow {
+  margin-bottom: clamp(1rem, 2.4vh, 1.6rem);
+  font-size: clamp(.64rem, 1.1vw, .76rem);
+  font-weight: 600;
+  letter-spacing: .3em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+.hero-title {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: clamp(3.3rem, 15.5vw, 11.5rem);
+  line-height: .92;
+  letter-spacing: -.035em;
+  perspective: 800px;
+}
+.hero-title .word { display: inline-block; white-space: nowrap; }
+.hero-title .word--accent {
+  color: var(--gold);
+  font-style: italic;
+  font-weight: 600;
+  letter-spacing: -.045em;
+  padding-right: .04em;
+}
+.hero-letter { display: inline-block; will-change: transform, opacity; }
+.hero-tagline {
+  margin-top: clamp(1.2rem, 3vh, 2rem);
+  max-width: 28ch;
+  font-size: clamp(1.05rem, 2.1vw, 1.5rem);
+  color: rgba(255, 244, 224, .86);
+  text-wrap: balance;
+}
+.hero-cta { margin-top: clamp(1.6rem, 4vh, 2.6rem); text-align: left; }
+.hero-foot {
+  position: absolute;
+  right: 0;
+  bottom: clamp(1rem, 3vh, 1.8rem);
+  left: 0;
+  z-index: 2;
+  padding: 0 1rem;
+  font-size: .66rem;
+  letter-spacing: .24em;
+  text-align: center;
+  text-transform: uppercase;
+  color: rgba(255, 244, 224, .42);
+}
+
+/* =========================================================
+   4. THE FRIES STORY (pinned scroll scene + HUD)
+   ========================================================= */
+.story-wrap {
+  position: relative;
+  background: linear-gradient(180deg, #1a120b 0%, #20150c 45%, #1a120b 100%);
+}
+.story-pin {
+  position: relative;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+}
+.canvas-holder { position: absolute; inset: 0; }
+#fries-canvas { width: 100%; height: 100%; }
+
+/* soft scrims so the HUD text stays readable over the 3D scene */
+.story-pin::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  z-index: 1;
+  height: 32%;
+  background: linear-gradient(180deg, rgba(20, 13, 7, .94) 0%, rgba(20, 13, 7, .55) 42%, transparent 100%);
+  pointer-events: none;
+}
+.story-pin::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0 0;
+  z-index: 1;
+  height: 40%;
+  background: linear-gradient(0deg, rgba(16, 10, 5, .95) 0%, rgba(16, 10, 5, .62) 45%, transparent 100%);
+  pointer-events: none;
+}
+
+.story-hud {
+  position: absolute;
+  top: clamp(1.1rem, 4.2vh, 2.4rem);
+  right: 0;
+  left: 0;
+  z-index: 3;
+  padding: 0 1rem;
+  text-align: center;
+  pointer-events: none;
+}
+.story-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: .8rem;
+  font-size: .68rem;
+  font-weight: 600;
+  letter-spacing: .28em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+.story-kicker .story-hint { color: rgba(255, 244, 224, .55); }
+.story-kicker .story-hint::before { content: "·"; margin-right: .8rem; color: var(--gold); }
+
+.final-title {
+  position: absolute;
+  top: -.15em;
+  right: 0;
+  left: 0;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(1.9rem, 6.2vw, 4.8rem);
+  line-height: 1;
+  letter-spacing: -.02em;
+  opacity: 0;
+  will-change: transform, opacity;
+}
+.final-title em { color: var(--gold); font-weight: 600; }
+
+.story-captions {
+  position: absolute;
+  right: 0;
+  bottom: clamp(1.5rem, 5vh, 3.2rem);
+  left: 0;
+  z-index: 3;
+  height: 9.5rem;
+  pointer-events: none;
+}
+.caption {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: .55rem;
+  padding: 0 1.25rem;
+  text-align: center;
+  opacity: 0;
+  will-change: transform, opacity;
+}
+.caption-num {
+  font-size: .68rem;
+  font-weight: 700;
+  letter-spacing: .26em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+.caption-text {
+  max-width: 31ch;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(1.1rem, 2.3vw, 1.65rem);
+  line-height: 1.28;
+  color: var(--cream);
+  text-wrap: balance;
+  text-shadow: 0 2px 22px rgba(0, 0, 0, .55);
+}
+.story-bar {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 4;
+  height: 3px;
+  background: rgba(255, 244, 224, .1);
+}
+.story-bar-fill {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, var(--tomato), var(--gold));
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+}
+
+/* Static fallback list: shown for reduced motion or when WebGL / GSAP is unavailable */
+.story-static {
+  display: none;
+  width: 100%;
+  max-width: 46rem;
+  margin: 0 auto;
+  padding: clamp(1.6rem, 5vw, 3rem) clamp(1.25rem, 4vw, 3rem) clamp(2rem, 5vw, 3rem);
+}
+.static-title {
+  margin-bottom: 1.4rem;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(2rem, 6.5vw, 3.4rem);
+  line-height: 1.05;
+  letter-spacing: -.02em;
+  text-wrap: balance;
+}
+.static-title em { color: var(--gold); }
+.static-list { display: grid; gap: .95rem; list-style: none; padding: 0; counter-reset: step; }
+.static-list li {
+  position: relative;
+  padding: 0 0 .95rem 2.8rem;
+  border-bottom: 1px dashed rgba(255, 244, 224, .14);
+  color: var(--muted);
+  font-size: .98rem;
+  counter-increment: step;
+}
+.static-list li::before {
+  content: counter(step, decimal-leading-zero);
+  position: absolute;
+  top: .1rem;
+  left: 0;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.05rem;
+  letter-spacing: .04em;
+  color: var(--gold);
+}
+.static-list strong { color: var(--cream); font-weight: 600; }
+
+/* Reduced-motion / no-JS / no-WebGL layout: no pin, no overlays */
+.is-reduced .story-pin,
+.no-3d .story-pin {
+  display: flex;
+  flex-direction: column;
+  height: auto;
+  overflow: visible;
+}
+.is-reduced .story-pin::before,
+.is-reduced .story-pin::after,
+.no-3d .story-pin::before,
+.no-3d .story-pin::after { display: none; }
+.is-reduced .canvas-holder,
+.no-3d .canvas-holder {
+  position: relative;
+  inset: auto;
+  flex: none;
+  height: min(64vh, 560px);
+}
+.no-3d .canvas-holder { display: none; }
+.is-reduced .story-static,
+.no-3d .story-static { display: block; }
+.is-reduced .story-hud,
+.is-reduced .story-captions,
+.is-reduced .story-bar,
+.no-3d .story-hud,
+.no-3d .story-captions,
+.no-3d .story-bar { display: none; }
+
+/* =========================================================
+   5. MENU
+   ========================================================= */
+.menu { background: linear-gradient(180deg, #1a120b 0%, #1d130c 100%); }
+.menu-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(1rem, 2vw, 1.5rem);
+  max-width: 74rem;
+  margin: 0 auto;
+}
+@media (min-width: 640px) { .menu-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1020px) { .menu-grid { grid-template-columns: repeat(3, 1fr); } }
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: .7rem;
+  min-height: 15.5rem;
+  padding: clamp(1.3rem, 2.4vw, 1.8rem);
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 1.4rem;
+  background: linear-gradient(160deg, #2b1c11 0%, #1f140c 72%);
+  box-shadow: 0 18px 40px -28px rgba(0, 0, 0, .9);
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+.card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(18rem circle at var(--mx, 50%) var(--my, 0%), rgba(245, 182, 66, .18), transparent 62%);
+  opacity: 0;
+  transition: opacity .35s ease;
+  pointer-events: none;
+}
+.card:hover {
+  border-color: rgba(245, 182, 66, .46);
+  box-shadow: 0 30px 60px -28px rgba(0, 0, 0, .95), 0 0 0 1px rgba(245, 182, 66, .1);
+}
+.card:hover::after { opacity: 1; }
+.card-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.card-emoji {
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  border: 1px solid rgba(245, 182, 66, .2);
+  border-radius: .95rem;
+  background: rgba(245, 182, 66, .12);
+  font-size: 1.5rem;
+  line-height: 1;
+}
+.card-price {
+  padding-top: .15rem;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.3rem;
+  color: var(--gold);
+  white-space: nowrap;
+}
+.card h3 {
+  margin-top: .3rem;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(1.35rem, 2vw, 1.6rem);
+  line-height: 1.1;
+  letter-spacing: -.01em;
+}
+.card p { color: var(--muted); font-size: .93rem; line-height: 1.55; }
+.card .card-tag {
+  margin-top: auto;
+  padding-top: .4rem;
+  font-size: .66rem;
+  font-weight: 700;
+  letter-spacing: .22em;
+  text-transform: uppercase;
+  color: var(--tomato);
+}
+.menu-note {
+  margin: clamp(1.6rem, 4vh, 2.4rem) auto 0;
+  max-width: 40rem;
+  font-size: .8rem;
+  letter-spacing: .02em;
+  text-align: center;
+  color: rgba(255, 244, 224, .42);
+}
+
+/* =========================================================
+   6. ABOUT
+   ========================================================= */
+.about { background: var(--bg); }
+.about-inner {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(1.8rem, 5vw, 4rem);
+  align-items: start;
+  max-width: 70rem;
+  margin: 0 auto;
+}
+@media (min-width: 900px) {
+  .about-inner { grid-template-columns: 1.05fr .95fr; }
+}
+.about-copy p {
+  color: rgba(255, 244, 224, .82);
+  font-size: clamp(1rem, 1.35vw, 1.12rem);
+  line-height: 1.78;
+}
+.about-copy p + p { margin-top: 1.15rem; }
+.about-copy p:first-child::first-letter {
+  float: left;
+  padding: .06em .12em 0 0;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 3.3em;
+  line-height: .82;
+  color: var(--gold);
+}
+.about-side { display: grid; gap: 1rem; }
+.about-card {
+  padding: 1.3rem 1.4rem;
+  border: 1px solid rgba(245, 182, 66, .14);
+  border-radius: 1.2rem;
+  background: linear-gradient(160deg, #2a1b11, #1f140c);
+}
+.about-card strong {
+  display: block;
+  margin-bottom: .15rem;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.32rem;
+  color: var(--gold);
+}
+.about-card span { color: var(--muted); font-size: .93rem; line-height: 1.55; }
+
+/* =========================================================
+   7. VISIT + FOOTER
+   ========================================================= */
+.visit {
+  padding-bottom: clamp(3.5rem, 8vh, 6rem);
+  border-top: 1px solid rgba(245, 182, 66, .1);
+  background: linear-gradient(180deg, #1a120b 0%, #21150c 60%, #180f08 100%);
+}
+.visit-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16.5rem), 1fr));
+  gap: clamp(1rem, 2.4vw, 1.6rem);
+  max-width: 70rem;
+  margin: 0 auto;
+}
+.visit-card {
+  padding: clamp(1.4rem, 2.6vw, 2rem);
+  border: 1px solid rgba(245, 182, 66, .14);
+  border-radius: 1.4rem;
+  background: linear-gradient(160deg, #2a1b11, #1e140c);
+}
+.visit-card h3 {
+  margin-bottom: .9rem;
+  font-family: var(--font-body);
+  font-size: .7rem;
+  font-weight: 700;
+  letter-spacing: .26em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+.visit-card address,
+.visit-card p {
+  font-size: .98rem;
+  font-style: normal;
+  line-height: 1.7;
+  color: rgba(255, 244, 224, .84);
+}
+.visit-card .btn { margin-top: 1.2rem; }
+.visit-card small {
+  display: block;
+  margin-top: .8rem;
+  font-size: .8rem;
+  color: rgba(255, 244, 224, .48);
+}
+.hours { display: grid; gap: .5rem; }
+.hours div {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: .5rem;
+  border-bottom: 1px dashed rgba(255, 244, 224, .13);
+  font-size: .94rem;
+}
+.hours div:last-child { padding-bottom: 0; border-bottom: 0; }
+.hours dt { color: var(--muted); }
+.hours dd { font-weight: 500; color: var(--cream); }
+
+.footer {
+  padding: 1.9rem clamp(1.25rem, 4vw, 3rem) 2.2rem;
+  border-top: 1px solid rgba(255, 244, 224, .08);
+  background: #150e08;
+}
+.footer-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .7rem 1.5rem;
+  max-width: 74rem;
+  margin: 0 auto;
+  font-size: .8rem;
+  color: rgba(255, 244, 224, .5);
+}
+.footer-brand {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.05rem;
+  color: var(--cream);
+}
+.footer-brand span { color: var(--gold); }
+.footer a { color: rgba(255, 244, 224, .72); transition: color .2s ease; }
+.footer a:hover { color: var(--gold); }
+
+/* =========================================================
+   8. REDUCED MOTION SAFETY NET
+   ========================================================= */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+</style>
+</head>
+<body>
+
+<!-- =========================================================
+     HERO
+     ========================================================= -->
+<section class="hero" id="top">
+  <div class="hero-glow hero-glow--a" aria-hidden="true"></div>
+  <div class="hero-glow hero-glow--b" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <a class="brand" href="#top" aria-label="Chef Story, back to top">
+      <span class="brand-mark" aria-hidden="true">CS</span>
+      <span>Chef Story</span>
+    </a>
+    <nav class="topnav" aria-label="Main">
+      <a href="#menu">Menu</a>
+      <a href="#about">About</a>
+      <a href="#visit">Visit</a>
+    </nav>
+  </header>
+
+  <div class="hero-inner">
+    <p class="hero-eyebrow">Café · Slow kitchen · Real stories</p>
+    <h1 class="hero-title" aria-label="Chef Story">
+      <span class="word" aria-hidden="true"><span class="hero-letter">C</span><span class="hero-letter">h</span><span class="hero-letter">e</span><span class="hero-letter">f</span></span>
+      <span class="word word--accent" aria-hidden="true"><span class="hero-letter">S</span><span class="hero-letter">t</span><span class="hero-letter">o</span><span class="hero-letter">r</span><span class="hero-letter">y</span></span>
+    </h1>
+    <p class="hero-tagline">Cooked slow. Served with story.</p>
+    <a class="btn hero-cta" id="hero-cta" href="#story">
+      See how we make our Loaded Fries
+      <span class="btn-arrow" aria-hidden="true">↓</span>
+    </a>
+  </div>
+
+  <p class="hero-foot" aria-hidden="true">Hand-cut · Twice-cooked · Loaded fresh</p>
+</section>
+
+<!-- =========================================================
+     THE FRIES STORY — pinned scroll section with the 3D scene
+     ========================================================= -->
+<section class="story-wrap" id="story" aria-label="How we make our Loaded Fries">
+  <div class="story-pin">
+
+    <div class="canvas-holder" id="canvas-holder">
+      <canvas id="fries-canvas" aria-hidden="true"></canvas>
+    </div>
+
+    <!-- Top HUD: kicker (steps 1-4) and the final line (step 5) -->
+    <div class="story-hud">
+      <p class="story-kicker"><span>The Fries Story</span><span class="story-hint">Scroll to cook</span></p>
+      <h2 class="final-title">Loaded Fries,<br><em>made fresh.</em></h2>
+    </div>
+
+    <!-- One caption per step; JS fades them in and out with scroll progress -->
+    <div class="story-captions" id="story-captions">
+      <article class="caption">
+        <p class="caption-num">01 / 05 · Slice</p>
+        <p class="caption-text">A whole potato spins in, then cuts into thick fries. They tumble into the basket.</p>
+      </article>
+      <article class="caption">
+        <p class="caption-num">02 / 05 · Sizzle</p>
+        <p class="caption-text">The basket dips into hot oil. Bubbles rise, and the fries turn golden.</p>
+      </article>
+      <article class="caption">
+        <p class="caption-num">03 / 05 · Sauce</p>
+        <p class="caption-text">The fries land on the plate. Warm cheddar sauce flows over every one.</p>
+      </article>
+      <article class="caption">
+        <p class="caption-num">04 / 05 · Toppings</p>
+        <p class="caption-text">Crispy bacon and green onion fall on top, one piece at a time.</p>
+      </article>
+      <article class="caption">
+        <p class="caption-num">05 / 05 · Loaded</p>
+        <p class="caption-text">A cool sour cream dollop finishes the plate. Ready to serve.</p>
+      </article>
+    </div>
+
+    <div class="story-bar" aria-hidden="true"><span class="story-bar-fill" id="story-bar-fill"></span></div>
+
+    <!-- Static fallback: shown for reduced motion, or if WebGL / GSAP cannot load -->
+    <div class="story-static">
+      <h2 class="static-title">Loaded Fries, <em>made fresh.</em></h2>
+      <ol class="static-list">
+        <li><strong>Slice.</strong> A whole potato spins in, then cuts into thick fries. They tumble into the basket.</li>
+        <li><strong>Sizzle.</strong> The basket dips into hot oil. Bubbles rise, and the fries turn golden.</li>
+        <li><strong>Sauce.</strong> The fries land on the plate. Warm cheddar sauce flows over every one.</li>
+        <li><strong>Toppings.</strong> Crispy bacon and green onion fall on top, one piece at a time.</li>
+        <li><strong>Loaded.</strong> A cool sour cream dollop finishes the plate. Ready to serve.</li>
+      </ol>
+    </div>
+
+  </div>
+</section>
+
+<!-- =========================================================
+     MENU — 6 cards with a hover tilt effect
+     Placeholder prices: replace them with your real menu.
+     ========================================================= -->
+<section class="section menu" id="menu">
+  <div class="section-head">
+    <p class="eyebrow">Menu</p>
+    <h2 class="section-title">Small menu, <em>big flavour.</em></h2>
+    <p class="section-sub">Six things we make with care, every single day.</p>
+  </div>
+
+  <div class="menu-grid">
+    <article class="card">
+      <div class="card-top">
+        <span class="card-emoji" aria-hidden="true">🍟</span>
+        <span class="card-price">$9.50</span>
+      </div>
+      <h3>Loaded Fries</h3>
+      <p>Hand-cut fries, cheddar sauce, crispy bacon, green onion and cool sour cream.</p>
+      <p class="card-tag">Most loved</p>
+    </article>
+
+    <article class="card">
+      <div class="card-top">
+        <span class="card-emoji" aria-hidden="true">☕</span>
+        <span class="card-price">$4.50</span>
+      </div>
+      <h3>Cold Brew</h3>
+      <p>Steeped for 18 hours. Smooth, dark and served over big ice.</p>
+      <p class="card-tag">Slow steeped</p>
+    </article>
+
+    <article class="card">
+      <div class="card-top">
+        <span class="card-emoji" aria-hidden="true">🍔</span>
+        <span class="card-price">$13.00</span>
+      </div>
+      <h3>Truffle Burger</h3>
+      <p>Charred beef, truffle aioli and melted cheese on a toasted brioche bun.</p>
+      <p class="card-tag">Kitchen favourite</p>
+    </article>
+
+    <article class="card">
+      <div class="card-top">
+        <span class="card-emoji" aria-hidden="true">🍫</span>
+        <span class="card-price">$7.50</span>
+      </div>
+      <h3>Chocolate Lava Cake</h3>
+      <p>Warm dark chocolate cake with a soft molten centre and vanilla cream.</p>
+      <p class="card-tag">Warm and gooey</p>
+    </article>
+
+    <article class="card">
+      <div class="card-top">
+        <span class="card-emoji" aria-hidden="true">🍵</span>
+        <span class="card-price">$4.00</span>
+      </div>
+      <h3>Masala Chai</h3>
+      <p>Black tea, cardamom, ginger and cinnamon, simmered with milk and honey.</p>
+      <p class="card-tag">Simmered, not brewed</p>
+    </article>
+
+    <article class="card">
+      <div class="card-top">
+        <span class="card-emoji" aria-hidden="true">🥑</span>
+        <span class="card-price">$8.50</span>
+      </div>
+      <h3>Avocado Toast</h3>
+      <p>Smashed avocado, chilli oil and lime on thick toasted sourdough.</p>
+      <p class="card-tag">All-day brunch</p>
+    </article>
+  </div>
+
+  <p class="menu-note">Prices are placeholders. Swap them for your real menu before you publish.</p>
+</section>
+
+<!-- =========================================================
+     ABOUT — placeholder story text: replace with your own
+     ========================================================= -->
+<section class="section about" id="about">
+  <div class="section-head">
+    <p class="eyebrow">Our story</p>
+    <h2 class="section-title">A small café with a <em>long memory.</em></h2>
+  </div>
+
+  <div class="about-inner">
+    <div class="about-copy">
+      <!-- PLACEHOLDER: replace these two paragraphs with your café's story -->
+      <p>Chef Story started with one small stove, one family recipe and a stubborn idea: good food takes time. Every sauce is made in-house, every batch is tasted, and nothing leaves the kitchen until it feels right.</p>
+      <p>The name comes from the people who taught us to cook: parents, neighbours and regulars who shared a story with every plate. Pull up a chair. There is always room for one more.</p>
+    </div>
+
+    <div class="about-side">
+      <div class="about-card">
+        <strong>Made from scratch</strong>
+        <span>Sauces, pickles and syrups are mixed in our own kitchen, in small batches.</span>
+      </div>
+      <div class="about-card">
+        <strong>Slow by choice</strong>
+        <span>Fries are hand-cut and twice-cooked. Good things take the time they take.</span>
+      </div>
+      <div class="about-card">
+        <strong>Open to everyone</strong>
+        <span>Solo readers, big tables and late-night regulars all get the same warm welcome.</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =========================================================
+     VISIT US — placeholder address, hours and contact
+     ========================================================= -->
+<section class="section visit" id="visit">
+  <div class="section-head">
+    <p class="eyebrow">Visit us</p>
+    <h2 class="section-title">Come hungry. <em>Leave with a story.</em></h2>
+  </div>
+
+  <div class="visit-grid">
+    <div class="visit-card">
+      <h3>Find us</h3>
+      <!-- PLACEHOLDER ADDRESS -->
+      <address>
+        Chef Story Café<br>
+        12 Saffron Lane, Old Market<br>
+        Your City 00000
+      </address>
+      <small>Two minutes from the clock tower, next to the flower stall.</small>
+    </div>
+
+    <div class="visit-card">
+      <h3>Opening hours</h3>
+      <!-- PLACEHOLDER HOURS -->
+      <dl class="hours">
+        <div><dt>Mon – Fri</dt><dd>8:00 – 21:00</dd></div>
+        <div><dt>Saturday</dt><dd>9:00 – 22:00</dd></div>
+        <div><dt>Sunday</dt><dd>9:00 – 20:00</dd></div>
+      </dl>
+      <small>Kitchen closes 30 minutes before the café.</small>
+    </div>
+
+    <div class="visit-card">
+      <h3>Say hello</h3>
+      <p>Questions, big tables or a story to share? Send us a message. We answer every one.</p>
+      <!-- PLACEHOLDER CONTACT: replace the mailto address -->
+      <a class="btn" href="mailto:hello@chefstory.example?subject=Hello%20Chef%20Story">
+        Contact us
+        <span class="btn-arrow" aria-hidden="true">→</span>
+      </a>
+      <small>hello@chefstory.example</small>
+    </div>
+  </div>
+</section>
+
+<!-- =========================================================
+     FOOTER
+     ========================================================= -->
+<footer class="footer">
+  <div class="footer-inner">
+    <p class="footer-brand">Chef <span>Story</span></p>
+    <p>© 2026 Chef Story. All rights reserved.</p>
+    <p><a href="#top">Back to top ↑</a></p>
+  </div>
+</footer>
+
+<!-- =========================================================
+     LIBRARIES (pinned versions, cdnjs)
+     three.js r160 · GSAP 3.12.5 · ScrollTrigger 3.12.5
+     ========================================================= -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/0.160.0/three.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+<script>
+/* =========================================================
+   CHEF STORY — PAGE SCRIPT
+   1. Helpers and mode flags
+   2. Hero intro (GSAP)
+   3. Menu card tilt
+   4. Loaded Fries 3D story (Three.js, driven by scroll progress)
+   5. Story HUD, ScrollTrigger pin and the render loop
+   ========================================================= */
+(function () {
+  'use strict';
+
+  /* ---------------------------------------------------------
+     1. HELPERS AND MODE FLAGS
+     --------------------------------------------------------- */
+  const hasGSAP = typeof window.gsap !== 'undefined' && typeof window.ScrollTrigger !== 'undefined';
+  const REDUCED = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // Static mode: no scroll animation. Used for reduced motion, or if GSAP is missing.
+  const STATIC_STORY = REDUCED || !hasGSAP;
+
+  if (STATIC_STORY) document.documentElement.classList.add('is-reduced');
+  if (hasGSAP) {
+    gsap.registerPlugin(ScrollTrigger);
+    if (ScrollTrigger.config) ScrollTrigger.config({ ignoreMobileResize: true }); // stops pin jumps when phone toolbars hide
+  }
+
+  const clamp01 = v => (v < 0 ? 0 : v > 1 ? 1 : v);
+  const seg = (p, a, b) => clamp01((p - a) / (b - a));            // 0..1 progress inside a window
+  const lerp = (a, b, t) => a + (b - a) * t;
+  const smooth = t => t * t * (3 - 2 * t);
+  const easeInQuad = t => t * t;
+  const easeOutCubic = t => 1 - Math.pow(1 - t, 3);
+  const easeInOutCubic = t => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+  const easeOutBack = t => { const c1 = 1.70158, c3 = c1 + 1; return 1 + c3 * Math.pow(t - 1, 3) + c1 * Math.pow(t - 1, 2); };
+  const easeOutBounce = t => {
+    const n1 = 7.5625, d1 = 2.75;
+    if (t < 1 / d1) return n1 * t * t;
+    if (t < 2 / d1) { t -= 1.5 / d1; return n1 * t * t + 0.75; }
+    if (t < 2.5 / d1) { t -= 2.25 / d1; return n1 * t * t + 0.9375; }
+    t -= 2.625 / d1; return n1 * t * t + 0.984375;
+  };
+  // Small seeded random generator: the fry pile looks the same on every visit.
+  function mulberry32(a) {
+    return function () {
+      a |= 0; a = (a + 0x6D2B79F5) | 0;
+      let t = Math.imul(a ^ (a >>> 15), 1 | a);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+
+  /* ---------------------------------------------------------
+     2. HERO INTRO
+     --------------------------------------------------------- */
+  const cta = document.getElementById('hero-cta');
+  if (cta) {
+    cta.addEventListener('click', function (e) {
+      e.preventDefault();
+      const target = document.getElementById('story');
+      if (target) target.scrollIntoView({ behavior: REDUCED ? 'auto' : 'smooth', block: 'start' });
+    });
+  }
+
+  if (hasGSAP && !REDUCED) {
+    // Letters flip up one by one, then the tagline and button follow.
+    gsap.from('.hero-letter', {
+      yPercent: 70, opacity: 0, rotateX: -85,
+      duration: 0.9, ease: 'back.out(1.7)', stagger: 0.055, delay: 0.15
+    });
+    gsap.from('.hero-eyebrow', { y: 16, opacity: 0, duration: 0.7, ease: 'power2.out', delay: 0.05 });
+    gsap.from('.topbar', { y: -18, opacity: 0, duration: 0.8, ease: 'power2.out' });
+    gsap.from('.hero-tagline', { y: 22, opacity: 0, duration: 0.8, ease: 'power2.out', delay: 0.8 });
+    gsap.from('.hero-cta', { y: 22, opacity: 0, duration: 0.8, ease: 'power2.out', delay: 0.95 });
+    gsap.from('.hero-foot', { opacity: 0, duration: 1, ease: 'power2.out', delay: 1.35 });
+  }
+
+  /* ---------------------------------------------------------
+     3. MENU CARD TILT (pointer devices only, off for reduced motion)
+     --------------------------------------------------------- */
+  const canHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  if (hasGSAP && !REDUCED && canHover) {
+    document.querySelectorAll('.card').forEach(function (card) {
+      card.addEventListener('pointermove', function (e) {
+        const r = card.getBoundingClientRect();
+        const px = (e.clientX - r.left) / r.width;   // 0..1
+        const py = (e.clientY - r.top) / r.height;   // 0..1
+        card.style.setProperty('--mx', (px * 100).toFixed(1) + '%');
+        card.style.setProperty('--my', (py * 100).toFixed(1) + '%');
+        gsap.to(card, {
+          rotateY: (px - 0.5) * 16,
+          rotateX: (0.5 - py) * 16,
+          y: -6, scale: 1.02,
+          transformPerspective: 900,
+          duration: 0.45, ease: 'power2.out', overwrite: 'auto'
+        });
+      });
+      card.addEventListener('pointerleave', function () {
+        gsap.to(card, {
+          rotateY: 0, rotateX: 0, y: 0, scale: 1,
+          duration: 0.75, ease: 'elastic.out(1, 0.55)', overwrite: 'auto'
+        });
+      });
+    });
+  }
+
+  /* ---------------------------------------------------------
+     4. LOADED FRIES 3D STORY
+     Everything is a pure function of scroll progress p (0..1).
+     Each step owns 20% of the scroll: 0-.2 slice, .2-.4 fry,
+     .4-.6 sauce, .6-.8 toppings, .8-1 sour cream + plate spin.
+     --------------------------------------------------------- */
+  const wrap = document.querySelector('.story-wrap');
+  const holder = document.getElementById('canvas-holder');
+  const canvas = document.getElementById('fries-canvas');
+
+  function buildScene() {
+    const T = THREE;
+    const STEP = 0.2;
+
+    /* ----- renderer, scene, camera ----- */
+    const renderer = new T.WebGLRenderer({ canvas: canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
+    renderer.setClearColor(0x000000, 0);
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5)); // cap at 1.5 for performance
+    renderer.toneMapping = T.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.22;
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = T.PCFSoftShadowMap;
+
+    const scene = new T.Scene();
+    const camera = new T.PerspectiveCamera(38, 1, 0.1, 120);
+    const rnd = mulberry32(0xC4E5);
+    const Y_AXIS = new T.Vector3(0, 1, 0);
+    const ONE = new T.Vector3(1, 1, 1);
+
+    /* ----- world layout constants ----- */
+    const AX = -3.3;                                  // prep station x
+    const FX = -0.75;                                 // fryer station x
+    const PX = 3.6;                                   // plate station x
+    const FY = 0.86;                                  // oil surface height
+    const PLATE_C = new T.Vector3(PX, 0, 0);
+    const B_REST = new T.Vector3(AX, 0.56, 0);        // basket on the cutting board
+    const B_HOVER = new T.Vector3(FX, 2.15, 0);       // basket held above the fryer
+    const B_DIP = new T.Vector3(FX, 0.80, 0);         // basket lowered into the oil
+    const B_TIP = new T.Vector3(PX - 0.88, 1.98, 0);  // basket tipped over the plate
+    const B_AWAY = new T.Vector3(PX - 2.1, 3.6, -0.4); // basket moved off to the side
+    const C_PREP_FRYER = new T.Vector3((AX + FX) / 2, 3.3, 0);  // bezier control points for the carry arcs
+    const C_FRYER_PLATE = new T.Vector3((FX + PX) / 2, 3.3, 0);
+
+    /* ----- lighting: soft fill + warm key light with soft shadows ----- */
+    scene.add(new T.HemisphereLight(0xffe7c8, 0x2a180c, 0.8));
+
+    const key = new T.DirectionalLight(0xffd6a0, 2.6);
+    key.position.set(4.5, 9, 7);
+    key.target.position.set(0, 0.9, 0);
+    key.castShadow = true;
+    key.shadow.mapSize.set(1024, 1024);
+    key.shadow.camera.left = -7.5; key.shadow.camera.right = 7.5;
+    key.shadow.camera.top = 5; key.shadow.camera.bottom = -3;
+    key.shadow.camera.near = 1; key.shadow.camera.far = 28;
+    key.shadow.bias = -0.0006;
+    key.shadow.normalBias = 0.03;
+    scene.add(key, key.target);
+
+    const fill = new T.DirectionalLight(0xff9a5c, 0.55); // warm fill from the other side
+    fill.position.set(-6, 4, 5);
+    scene.add(fill);
+
+    /* ----- counter and cutting board (plain boxes) ----- */
+    const counter = new T.Mesh(
+      new T.BoxGeometry(17, 0.4, 3.2),
+      new T.MeshStandardMaterial({ color: 0x3d2617, roughness: 0.9, metalness: 0.05 })
+    );
+    counter.position.set(0.3, -0.2, 0);
+    counter.receiveShadow = true;
+    scene.add(counter);
+
+    const board = new T.Mesh(
+      new T.BoxGeometry(2.5, 0.08, 1.6),
+      new T.MeshStandardMaterial({ color: 0x7a4a26, roughness: 0.75 })
+    );
+    board.position.set(AX, 0.04, 0);
+    board.receiveShadow = true;
+    scene.add(board);
+
+    /* ----- wire basket (wireframe cylinder + rim torus + base disc) ----- */
+    const basket = new T.Group();
+    scene.add(basket);
+    const wireMat = new T.MeshStandardMaterial({ color: 0xd08a45, roughness: 0.65, metalness: 0.25, wireframe: true });
+    const basketSolidMat = new T.MeshStandardMaterial({ color: 0xbf7a3c, roughness: 0.6, metalness: 0.25, side: T.DoubleSide });
+
+    const basketBody = new T.Mesh(new T.CylinderGeometry(0.92, 0.74, 0.95, 18, 3, true), wireMat);
+    const basketRim = new T.Mesh(new T.TorusGeometry(0.92, 0.055, 8, 28), basketSolidMat);
+    basketRim.rotation.x = Math.PI / 2; basketRim.position.y = 0.475;
+    const basketBottom = new T.Mesh(new T.CylinderGeometry(0.74, 0.74, 0.05, 18), basketSolidMat);
+    basketBottom.position.y = -0.46;
+    [basketBody, basketRim, basketBottom].forEach(function (m) { m.castShadow = true; basket.add(m); });
+
+    /* ----- raw potato: one stretched sphere ----- */
+    const potato = new T.Mesh(
+      new T.SphereGeometry(1, 24, 18),
+      new T.MeshStandardMaterial({ color: 0xc9975a, roughness: 0.85 })
+    );
+    potato.position.set(AX, 2.12, 0);
+    potato.castShadow = true;
+    scene.add(potato);
+    const POTATO_POS = potato.position.clone();
+
+    /* ----- fries: 12 boxes, one shared material so they brown together ----- */
+    const FRY_N = 12;
+    const FRY_RAW = new T.Color(0xf3dca8);
+    const FRY_GOLD = new T.Color(0xf5b642);
+    const fryMat = new T.MeshStandardMaterial({ color: FRY_RAW.clone(), roughness: 0.85 });
+    const fryGeo = new T.BoxGeometry(0.21, 1.4, 0.21);
+    const SLICE_Y = 1.54;               // basket-local height of the "loaf" while it is being sliced
+    const fries = [];
+
+    for (let i = 0; i < FRY_N; i++) {
+      const mesh = new T.Mesh(fryGeo, fryMat);
+      mesh.castShadow = true;
+      scene.add(mesh);
+
+      // (a) rest pose inside the basket, in basket-local space
+      const ra = i * 2.399 + rnd() * 0.6;
+      const rr = 0.14 + 0.36 * Math.sqrt(rnd());
+      const rest = new T.Vector3(Math.cos(ra) * rr, 0.30 + 0.20 * rnd(), Math.sin(ra) * rr);
+      const restQ = new T.Quaternion().setFromEuler(new T.Euler((rnd() - 0.5) * 0.34, rnd() * Math.PI * 2, (rnd() - 0.5) * 0.34, 'YXZ'));
+
+      // (b) slice pose: a row of upright fries standing in for the potato, in basket-local space
+      const sliceX = (i - (FRY_N - 1) / 2) * 0.24;
+      const sliceQ = new T.Quaternion().setFromEuler(new T.Euler(0, 0, -sliceX * 0.05, 'XYZ'));
+
+      // (c) final pose on the plate, in world space
+      const topLayer = i >= 7;
+      const pileR = topLayer ? 0.08 + 0.32 * Math.sqrt(rnd()) : 0.18 + 0.34 * Math.sqrt(rnd());
+      const pileA = rnd() * Math.PI * 2;
+      const pilePos = new T.Vector3(
+        PX + Math.cos(pileA) * pileR,
+        (topLayer ? 0.43 : 0.20) + 0.025 * rnd(),
+        Math.sin(pileA) * pileR
+      );
+      const pileQ = new T.Quaternion().setFromEuler(new T.Euler(Math.PI / 2 + (rnd() - 0.5) * 0.26, rnd() * Math.PI * 2, (rnd() - 0.5) * 0.3, 'YXZ'));
+
+      fries.push({ mesh: mesh, rest: rest, restQ: restQ, sliceX: sliceX, sliceQ: sliceQ, pilePos: pilePos, pileQ: pileQ });
+    }
+
+    /* ----- fryer: open pot, oil disc, rim, bubbles and sizzle points -----
+       Everything below lives in a group placed at the fryer station, so the
+       bubble and spark maths can stay in simple local coordinates. ----- */
+    const fryer = new T.Group();
+    fryer.position.x = FX;
+    scene.add(fryer);
+
+    const potMat = new T.MeshStandardMaterial({ color: 0x5c4e45, roughness: 0.5, metalness: 0.25, side: T.DoubleSide });
+    const pot = new T.Mesh(new T.CylinderGeometry(1.02, 0.86, 0.9, 24, 1, true), potMat);
+    pot.position.set(0, 0.45, 0); pot.castShadow = true; pot.receiveShadow = true;
+    const potBottom = new T.Mesh(new T.CircleGeometry(0.86, 24), potMat);
+    potBottom.rotation.x = -Math.PI / 2; potBottom.position.set(0, 0.02, 0); potBottom.receiveShadow = true;
+    const potRim = new T.Mesh(new T.TorusGeometry(1.02, 0.05, 8, 32), potMat);
+    potRim.rotation.x = Math.PI / 2; potRim.position.set(0, 0.9, 0); potRim.castShadow = true;
+    fryer.add(pot, potBottom, potRim);
+
+    const oil = new T.Mesh(
+      new T.CircleGeometry(0.99, 28),
+      new T.MeshStandardMaterial({ color: 0xd9951f, roughness: 0.18, metalness: 0.25, emissive: 0x3a2200, emissiveIntensity: 0.5 })
+    );
+    oil.rotation.x = -Math.PI / 2; oil.position.set(0, FY, 0); oil.receiveShadow = true;
+    fryer.add(oil);
+
+    // Bubbles: 12 tiny spheres that swell and pop on the oil surface.
+    const bubbleGeo = new T.SphereGeometry(0.085, 8, 6);
+    const bubbleMat = new T.MeshStandardMaterial({ color: 0xffe2a6, roughness: 0.15, metalness: 0.1, emissive: 0xffa020, emissiveIntensity: 0.55 });
+    const bubbles = [];
+    for (let i = 0; i < 12; i++) {
+      const m = new T.Mesh(bubbleGeo, bubbleMat);
+      const a = rnd() * Math.PI * 2, r = 0.42 + 0.5 * rnd();
+      m.position.set(Math.cos(a) * r, FY, Math.sin(a) * r);
+      m.visible = false;
+      fryer.add(m);
+      bubbles.push({ mesh: m, x: Math.cos(a) * r, z: Math.sin(a) * r, ph: rnd(), sp: 0.6 + rnd() * 0.9, sz: rnd() * 0.8 });
+    }
+
+    // Sizzle sparks: a Points cloud of 64 particles that jump up from the oil.
+    const SP_N = 64;
+    const spBase = [];
+    const spPos = new Float32Array(SP_N * 3);
+    for (let i = 0; i < SP_N; i++) {
+      spBase.push({ a: rnd() * Math.PI * 2, r: 0.30 + 0.62 * Math.sqrt(rnd()), ph: rnd(), sp: 0.7 + rnd() * 0.8 });
+      spPos[i * 3 + 1] = FY;
+    }
+    const spGeo = new T.BufferGeometry();
+    spGeo.setAttribute('position', new T.BufferAttribute(spPos, 3));
+    const spMat = new T.PointsMaterial({ color: 0xffd27a, size: 0.085, transparent: true, opacity: 0, depthWrite: false, blending: T.AdditiveBlending, sizeAttenuation: true });
+    const sizzle = new T.Points(spGeo, spMat);
+    sizzle.visible = false;
+    sizzle.frustumCulled = false;
+    fryer.add(sizzle);
+
+    /* ----- plate group: plate, cheese, toppings and sour cream all spin together ----- */
+    const plateGroup = new T.Group();
+    plateGroup.position.set(PX, 0, 0);
+    scene.add(plateGroup);
+
+    const plateMat = new T.MeshStandardMaterial({ color: 0xf4e6cf, roughness: 0.35, metalness: 0.05 });
+    const plate = new T.Mesh(new T.CylinderGeometry(1.2, 0.92, 0.08, 28), plateMat);
+    plate.position.y = 0.04; plate.receiveShadow = true;
+    const plateRim = new T.Mesh(new T.TorusGeometry(1.1, 0.045, 8, 32), plateMat);
+    plateRim.rotation.x = Math.PI / 2; plateRim.position.y = 0.085; plateRim.receiveShadow = true;
+    plateGroup.add(plate, plateRim);
+
+    // Cheddar sauce: two glowing tubes whose draw range grows to make the drizzle "flow".
+    const cheeseMat = new T.MeshStandardMaterial({ color: 0xffa21c, emissive: 0xff5200, emissiveIntensity: 0.4, roughness: 0.3, metalness: 0.05 });
+    function makeCheese(points, radius, segs) {
+      const curve = new T.CatmullRomCurve3(points.map(function (p) { return new T.Vector3(p[0], p[1], p[2]); }), false, 'catmullrom', 0.5);
+      const geo = new T.TubeGeometry(curve, segs, radius, 6, false);
+      const mesh = new T.Mesh(geo, cheeseMat);
+      mesh.castShadow = true;
+      mesh.visible = false;
+      plateGroup.add(mesh);
+      const total = geo.index ? geo.index.count : geo.attributes.position.count;
+      geo.setDrawRange(0, 0);
+      return { mesh: mesh, geo: geo, total: total };
+    }
+    const cheeseA = makeCheese([[-0.64, 0.56, 0.34], [-0.40, 0.50, -0.22], [-0.10, 0.64, 0.26], [0.18, 0.52, -0.28], [0.42, 0.66, 0.22], [0.62, 0.56, -0.12], [0.70, 0.46, -0.40]], 0.055, 64);
+    const cheeseB = makeCheese([[-0.54, 0.60, -0.26], [-0.24, 0.70, 0.10], [0.02, 0.58, 0.34], [0.26, 0.70, -0.04], [0.48, 0.58, -0.34]], 0.048, 48);
+
+    const cheeseLight = new T.PointLight(0xff9a2e, 0, 4.5, 2); // small orange glow that follows the sauce
+    cheeseLight.position.set(0, 0.95, 0.35);
+    plateGroup.add(cheeseLight);
+
+    // Toppings: drop helper shared by bacon bits and green onion pieces.
+    function placeDrop(item, p, t4, height, spinEnd) {
+      const o = item.mesh;
+      const t = p < 3 * STEP ? 0 : seg(t4, item.t0, item.t0 + item.dur);
+      if (t <= 0) { o.visible = false; return; }
+      o.visible = true;
+      const fall = easeOutBounce(t);
+      o.position.set(item.pos.x, item.pos.y + (1 - fall) * height, item.pos.z);
+      o.quaternion.copy(item.q0).slerp(item.q1, smooth(seg(t, 0.05, spinEnd)));
+      o.scale.setScalar(Math.max(0.001, smooth(seg(t, 0, 0.10))));
+    }
+
+    // Bacon bits: 14 small boxes, dropped one at a time in the first half of step 4.
+    const baconGeo = new T.BoxGeometry(0.12, 0.075, 0.11);
+    const baconMatA = new T.MeshStandardMaterial({ color: 0xa8402a, roughness: 0.6, emissive: 0x2a0a05, emissiveIntensity: 0.35 });
+    const baconMatB = new T.MeshStandardMaterial({ color: 0xc25a33, roughness: 0.55, emissive: 0x2a0a05, emissiveIntensity: 0.3 });
+    const BACON_N = 14;
+    const bacon = [];
+    for (let i = 0; i < BACON_N; i++) {
+      const mesh = new T.Mesh(baconGeo, i % 2 ? baconMatA : baconMatB);
+      mesh.castShadow = true; mesh.visible = false;
+      plateGroup.add(mesh);
+      const r = 0.44 * Math.sqrt(rnd()), ang = rnd() * Math.PI * 2;
+      const pos = new T.Vector3(Math.cos(ang) * r, 0.70 - 0.20 * r + 0.03 * rnd(), Math.sin(ang) * r * 0.95);
+      const q1 = new T.Quaternion().setFromEuler(new T.Euler((rnd() - 0.5) * 1.2, rnd() * 6.28, (rnd() - 0.5) * 1.2));
+      const q0 = new T.Quaternion().setFromEuler(new T.Euler(rnd() * 6.28, rnd() * 6.28, rnd() * 6.28));
+      bacon.push({ mesh: mesh, pos: pos, q0: q0, q1: q1, t0: (i / BACON_N) * 0.40, dur: 0.13 });
+    }
+
+    // Green onion: 18 short cylinders, dropped one at a time in the second half of step 4.
+    const onionGeo = new T.CylinderGeometry(0.046, 0.046, 0.042, 10);
+    const onionMatA = new T.MeshStandardMaterial({ color: 0x8fd36a, roughness: 0.55 });
+    const onionMatB = new T.MeshStandardMaterial({ color: 0x58a848, roughness: 0.55 });
+    const ONION_N = 18;
+    const onion = [];
+    for (let i = 0; i < ONION_N; i++) {
+      const mesh = new T.Mesh(onionGeo, i % 3 ? onionMatA : onionMatB);
+      mesh.castShadow = true; mesh.visible = false;
+      plateGroup.add(mesh);
+      const r = 0.50 * Math.sqrt(rnd()), ang = rnd() * Math.PI * 2;
+      const pos = new T.Vector3(Math.cos(ang) * r, 0.72 - 0.20 * r + 0.04 * rnd(), Math.sin(ang) * r * 0.95);
+      const q1 = new T.Quaternion().setFromEuler(new T.Euler(Math.PI / 2 + (rnd() - 0.5) * 0.9, rnd() * 6.28, (rnd() - 0.5) * 0.7, 'YXZ'));
+      const q0 = new T.Quaternion().setFromEuler(new T.Euler(rnd() * 6.28, rnd() * 6.28, rnd() * 6.28));
+      onion.push({ mesh: mesh, pos: pos, q0: q0, q1: q1, t0: 0.50 + (i / ONION_N) * 0.40, dur: 0.10 });
+    }
+
+    // Sour cream dollop: three squashed spheres stacked into a soft swirl.
+    const dollop = new T.Group();
+    const creamMat = new T.MeshStandardMaterial({ color: 0xfffaf0, roughness: 0.32 });
+    [[0.24, 0, 0.62], [0.16, 0.13, 0.78], [0.09, 0.255, 0.95]].forEach(function (c) {
+      const m = new T.Mesh(new T.SphereGeometry(c[0], 16, 12), creamMat);
+      m.position.y = c[1]; m.scale.y = c[2]; m.castShadow = true;
+      dollop.add(m);
+    });
+    const DOLLOP_POS = new T.Vector3(0.02, 0.60, 0.05);
+    dollop.position.copy(DOLLOP_POS);
+    dollop.visible = false;
+    plateGroup.add(dollop);
+
+    /* ----- scratch objects (no new allocations inside the loop) ----- */
+    const _m = new T.Matrix4();
+    const _wPos = new T.Vector3(), _wQ = new T.Quaternion();
+    const _pv = new T.Vector3(), _pq = new T.Quaternion();
+    const _qTmp = new T.Quaternion();
+
+    function quadBez(t, a, c, b, out) {
+      const u = 1 - t;
+      out.x = u * u * a.x + 2 * u * t * c.x + t * t * b.x;
+      out.y = u * u * a.y + 2 * u * t * c.y + t * t * b.y;
+      out.z = 0;
+      return out;
+    }
+
+    // Convert a point in basket-local space to world space using the basket's current pose.
+    function basketToWorld(localPos, localQ, outPos, outQ) {
+      _m.compose(basket.position, basket.quaternion, ONE);
+      outPos.copy(localPos).applyMatrix4(_m);
+      outQ.copy(basket.quaternion).multiply(localQ);
+    }
+
+    /* ----- STEP 1..3: basket motion ----- */
+    let sizzleLevel = 0;
+    function basketPose(p) {
+      let s = 1, rotZ = 0;
+      const pos = basket.position;
+
+      if (p < STEP) {
+        // step 1: basket waits on the cutting board
+        pos.copy(B_REST);
+      } else if (p < 2 * STEP) {
+        // step 2: carry to the fryer, dip, hold in the oil, lift out
+        const t = (p - STEP) / STEP;
+        if (t < 0.30) {
+          quadBez(easeInOutCubic(t / 0.30), B_REST, C_PREP_FRYER, B_HOVER, pos);
+        } else if (t < 0.42) {
+          pos.set(FX, lerp(B_HOVER.y, B_DIP.y, easeInOutCubic(seg(t, 0.30, 0.42))), 0);
+        } else if (t < 0.80) {
+          pos.set(FX, B_DIP.y + Math.sin(t * 70) * 0.014 * sizzleLevel, 0); // gentle shake in the oil
+        } else {
+          pos.set(FX, lerp(B_DIP.y, B_HOVER.y, easeOutCubic(seg(t, 0.80, 1))), 0);
+        }
+        rotZ = Math.sin(clamp01(t / 0.30) * Math.PI) * 0.10;
+      } else if (p < 3 * STEP) {
+        // step 3: carry to the plate, tip over, then swing away and shrink out
+        const t = (p - 2 * STEP) / STEP;
+        quadBez(easeInOutCubic(seg(t, 0, 0.42)), B_HOVER, C_FRYER_PLATE, B_TIP, pos);
+        rotZ = -2.05 * easeInOutCubic(seg(t, 0.12, 0.44));
+        if (t > 0.78) {
+          const k = easeInOutCubic(seg(t, 0.78, 1));
+          pos.lerpVectors(B_TIP, B_AWAY, k);
+          pos.y += Math.sin(k * Math.PI) * 0.45;
+          rotZ = lerp(-2.05, -0.5, k);
+        }
+        s = 1 - smooth(seg(t, 0.82, 0.92));
+      } else {
+        // steps 4-5: basket is gone
+        pos.copy(B_AWAY);
+        rotZ = -0.5;
+        s = 0;
+      }
+
+      basket.rotation.set(0, 0, rotZ);
+      basket.scale.setScalar(Math.max(s, 0.0001));
+      basket.visible = s > 0.001;
+    }
+
+    /* ----- sizzle: bubbles + spark particles, driven by strength s and time ----- */
+    function updateSizzle(s, time) {
+      const on = s > 0.01;
+      sizzle.visible = on;
+      for (let i = 0; i < bubbles.length; i++) {
+        const b = bubbles[i];
+        b.mesh.visible = on;
+        if (!on) continue;
+        const life = (time * (0.9 + b.sp * 0.8) + b.ph) % 1;
+        const k = Math.sin(Math.PI * life);
+        b.mesh.scale.setScalar(Math.max(0.001, (0.45 + b.sz * 0.7) * k * s));
+        b.mesh.position.set(b.x, FY + 0.03 + 0.05 * life, b.z);
+      }
+      if (!on) return;
+      const arr = spGeo.attributes.position.array;
+      for (let i = 0; i < SP_N; i++) {
+        const b = spBase[i];
+        const life = (time * (1.1 + b.sp) + b.ph) % 1;
+        const r = b.r * (1 - 0.35 * life);
+        arr[i * 3] = Math.cos(b.a) * r;
+        arr[i * 3 + 1] = FY + 0.03 + life * (0.35 + 0.75 * s) * (0.6 + 0.5 * b.sp);
+        arr[i * 3 + 2] = Math.sin(b.a) * r;
+      }
+      spGeo.attributes.position.needsUpdate = true;
+      spMat.opacity = 0.9 * s;
+    }
+
+    /* ----- fries: slice, fall into the basket, fry, tip onto the plate, spin with the plate ----- */
+    function updateFries(p, ang) {
+      for (let i = 0; i < FRY_N; i++) {
+        const f = fries[i], o = f.mesh;
+
+        if (p < STEP) {
+          // step 1
+          const t = p / STEP;
+          const appear = seg(t, 0.40 + i * 0.002, 0.43 + i * 0.002);
+          if (appear <= 0) { o.visible = false; continue; }
+          o.visible = true;
+          o.scale.setScalar(Math.max(0.001, easeOutBack(appear)));
+
+          const sep = smooth(seg(t, 0.43, 0.55));                          // fries spread apart a little
+          const ft = seg(t, 0.545 + i * 0.0165, 0.805 + i * 0.0165);       // staggered fall into the basket
+          const ex = easeOutCubic(ft), ey = easeInQuad(ft);                 // funnel inwards, then drop fast
+          _pv.set(
+            lerp(f.sliceX * (1 + 0.12 * sep), f.rest.x, ex),
+            lerp(SLICE_Y, f.rest.y, ey),
+            lerp(0, f.rest.z, ex)
+          );
+          _pq.copy(f.sliceQ).slerp(f.restQ, ex);
+          basketToWorld(_pv, _pq, o.position, o.quaternion);
+
+        } else if (p < 2 * STEP) {
+          // step 2: ride along in the basket
+          o.visible = true; o.scale.setScalar(1);
+          basketToWorld(f.rest, f.restQ, o.position, o.quaternion);
+
+        } else if (p < 3 * STEP) {
+          // step 3: ride to the plate, then slide out one by one onto the pile
+          const t = (p - 2 * STEP) / STEP;
+          o.visible = true; o.scale.setScalar(1);
+          basketToWorld(f.rest, f.restQ, _wPos, _wQ);
+          const start = 0.40 + i * 0.014;
+          const ft = smooth(seg(t, start, start + 0.25));
+          if (ft <= 0) {
+            o.position.copy(_wPos); o.quaternion.copy(_wQ);
+          } else {
+            o.position.lerpVectors(_wPos, f.pilePos, ft);
+            o.position.y += Math.sin(Math.PI * ft) * 0.14;
+            o.quaternion.slerpQuaternions(_wQ, f.pileQ, ft);
+          }
+
+        } else {
+          // steps 4-5: rest on the pile and turn with the plate
+          o.visible = true; o.scale.setScalar(1);
+          o.position.copy(f.pilePos).sub(PLATE_C).applyAxisAngle(Y_AXIS, ang).add(PLATE_C);
+          _qTmp.setFromAxisAngle(Y_AXIS, ang);
+          o.quaternion.copy(f.pileQ).premultiply(_qTmp);
+        }
+      }
+    }
+
+    /* ----- toppings (step 4) ----- */
+    function updateToppings(p) {
+      const t4 = seg(p, 3 * STEP, 4 * STEP); // 0 before step 4, 1 from step 5 on
+      for (let i = 0; i < bacon.length; i++) placeDrop(bacon[i], p, t4, 1.55, 0.85);
+      for (let i = 0; i < onion.length; i++) placeDrop(onion[i], p, t4, 1.65, 0.90);
+    }
+
+    /* ----- sour cream dollop (step 5) ----- */
+    function updateDollop(p) {
+      if (p <= 4 * STEP) { dollop.visible = false; return; }
+      const t = (p - 4 * STEP) / STEP;
+      dollop.visible = true;
+      const fall = easeOutBounce(seg(t, 0.02, 0.30));
+      dollop.position.set(DOLLOP_POS.x, DOLLOP_POS.y + (1 - fall) * 1.3, DOLLOP_POS.z);
+      const pop = Math.max(0.001, easeOutBack(seg(t, 0.0, 0.08)));       // grows in while it starts to fall
+      const sq = Math.sin(Math.PI * seg(t, 0.15, 0.36));                  // squash pulse after landing
+      dollop.scale.set(pop * (1 + 0.10 * sq), pop * (1 - 0.16 * sq), pop * (1 + 0.10 * sq));
+    }
+
+    /* ----- camera: follows the active station and fits the scene to any aspect ratio ----- */
+    function updateCamera(p) {
+      let x, lookY, minD;
+      const prepX = AX + 0.05;
+      if (p < 0.155) { x = prepX; lookY = 1.55; minD = 7.0; }
+      else if (p < 0.225) { const k = smooth(seg(p, 0.155, 0.225)); x = lerp(prepX, FX, k); lookY = lerp(1.55, 1.45, k); minD = 7.0; }
+      else if (p < 0.365) { x = FX; lookY = 1.45; minD = 7.0; }
+      else if (p < 0.43) { const k = smooth(seg(p, 0.365, 0.43)); x = lerp(FX, PX, k); lookY = lerp(1.45, 0.80, k); minD = lerp(7.0, 5.5, k); }
+      else { x = PX; lookY = 0.80; minD = 5.5; }
+      // Keep the active station in frame on narrow (phone) screens: fit ~3.6 units of width.
+      const dist = Math.max(minD, 1.8 / (Math.tan((camera.fov * Math.PI) / 360) * camera.aspect));
+      camera.position.set(x, lookY + dist * 0.21, dist); // constant ~12 degree look-down angle
+      camera.lookAt(x, lookY, 0);
+    }
+
+    /* ----- resize: canvas size, pixel ratio cap and camera framing ----- */
+    function resize() {
+      const w = holder.clientWidth, h = holder.clientHeight;
+      if (!w || !h) return;
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
+      renderer.setSize(w, h, false);
+      camera.aspect = w / h;
+      camera.updateProjectionMatrix();
+    }
+    resize();
+    if (window.ResizeObserver) new ResizeObserver(resize).observe(holder);
+    window.addEventListener('resize', resize);
+
+    /* ----- master update: one scroll progress value drives the whole scene ----- */
+    function setCheese(tube, reveal) {
+      tube.mesh.visible = reveal > 0.001;
+      tube.geo.setDrawRange(0, Math.floor((tube.total * reveal) / 6) * 6);
+    }
+
+    function update(p, time) {
+      // 1) sizzle strength is non-zero only during step 2
+      let s = 0;
+      if (p >= STEP && p < 2 * STEP) {
+        const t = (p - STEP) / STEP;
+        s = smooth(seg(t, 0.30, 0.40)) * (1 - smooth(seg(t, 0.80, 0.98)));
+      }
+      sizzleLevel = s;
+
+      // 2) basket pose + sizzle particles
+      basketPose(p);
+      updateSizzle(s, time);
+
+      // 3) raw potato: pops in while spinning, then shrinks away as the slices appear
+      if (p < STEP) {
+        const t = p / STEP;
+        const sIn = easeOutBack(seg(t, 0, 0.14));
+        const sOut = 1 - smooth(seg(t, 0.40, 0.455));
+        const k = Math.max(0.001, sIn * sOut);
+        potato.visible = sOut > 0.001 && sIn > 0;
+        potato.scale.set(1.5 * k, 0.95 * k, 0.95 * k);
+        potato.rotation.set(0, -2.6 * (1 - easeOutCubic(seg(t, 0, 0.32))), 0.10 * Math.sin(Math.PI * seg(t, 0, 0.32)));
+        potato.position.y = POTATO_POS.y + Math.sin(clamp01(t / 0.14) * Math.PI) * 0.18;
+      } else {
+        potato.visible = false;
+      }
+
+      // 4) fries turn from pale to golden while they sit in the oil
+      const golden = smooth(seg(p, STEP + 0.44 * STEP, STEP + 0.80 * STEP));
+      fryMat.color.copy(FRY_RAW).lerp(FRY_GOLD, golden);
+      fryMat.roughness = lerp(0.85, 0.5, golden);
+
+      // 5) cheddar sauce flows in at the end of step 3 and keeps a soft glow
+      const ra = smooth(seg(p, 2 * STEP + 0.62 * STEP, 3 * STEP));
+      const rb = smooth(seg(p, 2 * STEP + 0.78 * STEP, 3 * STEP));
+      setCheese(cheeseA, ra);
+      setCheese(cheeseB, rb);
+      cheeseMat.emissiveIntensity = ra * (0.42 + 0.12 * Math.sin(time * 2.4));
+      cheeseLight.intensity = 5 * ra;
+
+      // 6) plate turns slowly through step 5 (fries, sauce and toppings all follow)
+      const plateAngle = 2.35 * smooth(seg(p, 4 * STEP + 0.30 * STEP, 5 * STEP));
+      plateGroup.rotation.y = plateAngle;
+
+      updateFries(p, plateAngle);
+      updateToppings(p);
+      updateDollop(p);
+      updateCamera(p);
+
+      renderer.render(scene, camera);
+    }
+
+    return { update: update };
+  }
+
+  /* ---------------------------------------------------------
+     5. HUD, SCROLLTRIGGER PIN AND RENDER LOOP
+     --------------------------------------------------------- */
+  const captionEls = wrap ? Array.prototype.slice.call(wrap.querySelectorAll('.caption')) : [];
+  const kickerEl = wrap ? wrap.querySelector('.story-kicker') : null;
+  const finalEl = wrap ? wrap.querySelector('.final-title') : null;
+  const barEl = document.getElementById('story-bar-fill');
+
+  // Captions fade in at the start of their step and out at the end of it.
+  function updateHud(p) {
+    for (let k = 0; k < captionEls.length; k++) {
+      const a = k * 0.2, b = a + 0.2;
+      const fadeIn = smooth(seg(p, a + 0.006, a + 0.038));
+      const fadeOut = (k === captionEls.length - 1) ? 1 : 1 - smooth(seg(p, b - 0.042, b - 0.010));
+      const o = fadeIn * fadeOut;
+      const el = captionEls[k];
+      el.style.opacity = o.toFixed(3);
+      el.style.transform = 'translate3d(0,' + ((1 - o) * 16).toFixed(1) + 'px,0)';
+    }
+    if (finalEl) {
+      const fin = smooth(seg(p, 0.845, 0.90));
+      finalEl.style.opacity = fin.toFixed(3);
+      finalEl.style.transform = 'translate3d(0,' + ((1 - fin) * 14).toFixed(1) + 'px,0)';
+    }
+    if (kickerEl) kickerEl.style.opacity = (1 - smooth(seg(p, 0.80, 0.85))).toFixed(3);
+    if (barEl) barEl.style.transform = 'scaleX(' + p.toFixed(4) + ')';
+  }
+
+  let scene3d = null;
+  if (wrap && holder && canvas && window.THREE && window.WebGLRenderingContext) {
+    try {
+      scene3d = buildScene();
+    } catch (err) {
+      scene3d = null;
+      if (window.console) console.warn('Chef Story: 3D scene unavailable, showing the text version.', err);
+    }
+  }
+  if (!scene3d && wrap) wrap.classList.add('no-3d'); // text fallback, no pin
+
+  if (scene3d) {
+    let targetP = STATIC_STORY ? 1 : 0;   // where the scroll says we are
+    let smoothP = targetP;                 // eased value that drives the scene
+    let clock = 0;
+    let inView = true;
+    let lastFrame = performance.now();
+
+    // Pause rendering while the scene is off-screen.
+    if (window.IntersectionObserver) {
+      new IntersectionObserver(function (entries) {
+        inView = entries[entries.length - 1].isIntersecting;
+      }, { rootMargin: '100px' }).observe(holder);
+    }
+
+    // Pin the section for 300% of its height and feed scroll progress to the scene.
+    if (!STATIC_STORY) {
+      ScrollTrigger.create({
+        trigger: wrap,
+        start: 'top top',
+        end: '+=300%',
+        pin: '.story-pin',
+        pinSpacing: true,
+        anticipatePin: 1,
+        onUpdate: function (self) { targetP = self.progress; },
+        onRefresh: function (self) { targetP = self.progress; }
+      });
+      // Re-measure once web fonts are in, so the pin start stays correct.
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(function () { ScrollTrigger.refresh(); });
+      }
+    }
+
+    function frame(now) {
+      requestAnimationFrame(frame);
+      const dt = Math.min(0.05, (now - lastFrame) / 1000);
+      lastFrame = now;
+      if (!inView || document.hidden) return;   // nothing to draw while off-screen
+
+      if (!STATIC_STORY) {
+        smoothP += (targetP - smoothP) * Math.min(1, dt * 9);
+        if (Math.abs(targetP - smoothP) < 0.0003) smoothP = targetP;
+        clock += dt;
+        updateHud(smoothP);
+      }
+      scene3d.update(smoothP, clock);
+    }
+    requestAnimationFrame(frame);
+  }
+})();
+</script>
+</body>
+</html>
